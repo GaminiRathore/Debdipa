@@ -1,0 +1,148 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║         DEBDIPA'S HEALING MANTRA — PRODUCTION SHIPPING CHECKLIST          ║
+║                        Ready to Ship: 2026-07-03                          ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+📋 BEFORE SHIPPING (DO THIS TODAY)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[ ] 1. GET RESEND API KEY
+      → Go to https://resend.com/login
+      → Create account or login
+      → Create API Key from Developers section
+      → Copy key (format: re_XXXXXXXXXXXXX)
+
+[ ] 2. UPDATE .env.local
+      File: .env.local
+      RESEND_API_KEY=re_your_key_here          ← Paste your API key
+      STORE_EMAIL=debdipa@example.com          ← Your business email
+
+[ ] 3. TEST LOCALLY
+      Run: npm run dev -- --port 3001
+      Check: http://localhost:3001
+      Try adding product to cart → checkout → verify no errors
+
+[ ] 4. BUILD FOR PRODUCTION
+      Run: npm run build
+      Should show: ✓ Generating static pages (26/26)
+      No errors allowed!
+
+[ ] 5. TEST PRODUCTION BUILD
+      Run: npm start
+      Visit: http://localhost:3000
+      Quick smoke test of each page
+
+[ ] 6. DEPLOY (Pick one method)
+
+      FASTEST (Recommended):
+      → Push to GitHub
+      → Import on Vercel.com
+      → Add environment variables
+      → Click Deploy
+      → Live in 2-3 minutes!
+
+      SELF-HOSTED:
+      → Rent VPS on DigitalOcean/AWS
+      → Follow DEPLOYMENT_GUIDE.md
+      → Takes 30-45 minutes
+
+
+🎯 CRITICAL CREDENTIALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+RESEND API KEY:      re_________________
+STORE EMAIL:         ____________________
+DOMAIN/URL:          ____________________
+WHATSAPP NUMBER:     +91________________  (Optional)
+
+
+📊 WHAT'S INCLUDED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ 7 Pages:          Home, Shop, Product Detail, About, Contact,
+                    Checkout, Order Success
+✓ 14 Products:      With images, descriptions, pricing
+✓ Shopping Cart:    Full functionality with localStorage
+✓ Checkout:         Form validation, shipping calculation
+✓ Email:            Order confirmations + store notifications
+✓ Mobile:           Fully responsive design
+✓ Security:         Headers, form validation, API protection
+✓ SEO:              Meta tags, JSON-LD, Sitemap, Robots.txt
+✓ Performance:      Static pre-rendered pages (26 total)
+
+
+🔍 QUICK VERIFICATION (POST-DEPLOYMENT)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[ ] Homepage loads                        curl https://YOUR_SITE/
+[ ] Shop page shows 14 products          https://YOUR_SITE/shop
+[ ] Product page loads                   https://YOUR_SITE/shop/bhringraj-hair-growth-oil
+[ ] Add to cart button works             Click any product → "Add to Cart"
+[ ] Checkout accessible                  Click cart icon → Checkout
+[ ] Mobile responsive                    Resize browser to 375px width
+[ ] HTTPS working (padlock visible)      Check address bar
+[ ] No console errors                    DevTools → Console tab
+[ ] Test order email received            Place test order, check email
+[ ] Security headers present             curl -I https://YOUR_SITE
+
+
+📞 FINAL STEPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[ ] Update WhatsApp link in code (optional):
+    File: app/layout.tsx, line ~105
+    Current: https://wa.me/919876543210
+    Change to: https://wa.me/+91XXXXXXXXXX
+
+[ ] Update contact info if needed:
+    Files: components/Footer.tsx, app/contact/page.tsx
+    Check: Email, phone, location, business hours
+
+[ ] Share site link with team:
+    Domain/URL: ____________________
+
+[ ] Monitor first orders:
+    → Check incoming emails
+    → Verify cart checkout works
+    → Monitor performance on Vercel/server
+
+
+⚡ EMERGENCY COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+If build fails:
+$ rm -rf .next node_modules
+$ npm install
+$ npm run build
+
+If images don't load:
+$ rm -rf .next
+$ npm run build
+
+If cart doesn't save:→ Check browser localStorage enabled
+                   → Clear browser cache
+                   → Hard refresh: Ctrl+Shift+Del
+
+
+🚀 YOU'RE READY TO SHIP!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This site is production-ready with:
+✓ Zero build errors
+✓ 26 pre-rendered pages
+✓ Full e-commerce functionality
+✓ Email integration
+✓ Mobile responsive
+✓ Security headers
+✓ SEO optimized
+
+Next: Deploy to Vercel (easiest) or self-host
+Time to live: 2-5 minutes (Vercel) or 30 mins (VPS)
+
+Questions? Check:
+• DEPLOYMENT_GUIDE.md (detailed deployment)
+• SHIPPING_CHECKLIST.md (full feature list)
+• README.md (technical documentation)
+
+Last checked: 2026-07-03
+Status: ✅ READY TO SHIP
