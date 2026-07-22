@@ -46,6 +46,44 @@ const INDIAN_STATES = [
   'Delhi', 'Jammu & Kashmir', 'Ladakh', 'Puducherry',
 ];
 
+// Defined at module scope so it stays a stable component type across renders.
+// (Defining it inside CheckoutForm would remount the input on every keystroke,
+// dropping cursor focus and closing the mobile keyboard.)
+function Field({
+  label, name, value, error, onChange,
+  type = 'text', placeholder, required = true,
+}: {
+  label: string;
+  name: keyof FormData;
+  value: string;
+  error?: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  type?: string;
+  placeholder?: string;
+  required?: boolean;
+}) {
+  return (
+    <div>
+      <label className="block text-sm font-medium text-gray-700 mb-1">
+        {label} {required && <span className="text-red-500">*</span>}
+      </label>
+      <input
+        type={type}
+        name={name}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        className={`w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 transition-colors ${
+          error
+            ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+            : 'border-gray-200 focus:border-[#3d1a6e] focus:ring-[#3d1a6e]/20'
+        }`}
+      />
+      {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+    </div>
+  );
+}
+
 function validate(data: FormData): FormErrors {
   const errors: FormErrors = {};
   if (!data.fullName.trim()) errors.fullName = 'Full name is required';
@@ -195,31 +233,6 @@ export default function CheckoutForm() {
     );
   }
 
-  const Field = ({
-    label, name, type = 'text', placeholder, required = true,
-  }: {
-    label: string; name: keyof FormData; type?: string; placeholder?: string; required?: boolean;
-  }) => (
-    <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1">
-        {label} {required && <span className="text-red-500">*</span>}
-      </label>
-      <input
-        type={type}
-        name={name}
-        value={form[name]}
-        onChange={handleChange}
-        placeholder={placeholder}
-        className={`w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 transition-colors ${
-          errors[name]
-            ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-            : 'border-gray-200 focus:border-[#3d1a6e] focus:ring-[#3d1a6e]/20'
-        }`}
-      />
-      {errors[name] && <p className="text-xs text-red-500 mt-1">{errors[name]}</p>}
-    </div>
-  );
-
   return (
     <>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
@@ -230,12 +243,12 @@ export default function CheckoutForm() {
           <div className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
             <h2 className="text-xl font-bold text-[#3d1a6e] mb-6">Shipping Information</h2>
             <div className="space-y-5">
-              <Field label="Full Name" name="fullName" placeholder="Priya Sharma" />
+              <Field label="Full Name" name="fullName" value={form.fullName} error={errors.fullName} onChange={handleChange} placeholder="Priya Sharma" />
               <div className="grid grid-cols-2 gap-4">
-                <Field label="Email" name="email" type="email" placeholder="priya@example.com" />
-                <Field label="Phone" name="phone" type="tel" placeholder="80179 22539" />
+                <Field label="Email" name="email" type="email" value={form.email} error={errors.email} onChange={handleChange} placeholder="priya@example.com" />
+                <Field label="Phone" name="phone" type="tel" value={form.phone} error={errors.phone} onChange={handleChange} placeholder="80179 22539" />
               </div>
-              <Field label="Address Line 1" name="addressLine1" placeholder="House no., Street, Area" />
+              <Field label="Address Line 1" name="addressLine1" value={form.addressLine1} error={errors.addressLine1} onChange={handleChange} placeholder="House no., Street, Area" />
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Address Line 2 <span className="text-gray-400 font-normal">(optional)</span>
@@ -250,7 +263,7 @@ export default function CheckoutForm() {
                 />
               </div>
               <div className="grid grid-cols-3 gap-4">
-                <Field label="City" name="city" placeholder="Kolkata" />
+                <Field label="City" name="city" value={form.city} error={errors.city} onChange={handleChange} placeholder="Kolkata" />
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     State <span className="text-red-500">*</span>
@@ -270,7 +283,7 @@ export default function CheckoutForm() {
                   </select>
                   {errors.state && <p className="text-xs text-red-500 mt-1">{errors.state}</p>}
                 </div>
-                <Field label="PIN Code" name="pinCode" placeholder="700001" />
+                <Field label="PIN Code" name="pinCode" value={form.pinCode} error={errors.pinCode} onChange={handleChange} placeholder="700001" />
               </div>
             </div>
           </div>
