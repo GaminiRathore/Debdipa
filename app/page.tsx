@@ -43,6 +43,10 @@ const testimonials = [
 
 const faqs = [
   {
+    q: "Why choose Debdipa's Healing Mantra?",
+    a: "Every product is built on a 100% natural, Ayurveda-inspired formula and made with premium-quality herbal ingredients. We keep our formulations free from mineral oil, parabens, and silicones, so what you put on your skin and hair is exactly what nature intended. Our products are gentle enough for both men and women, and each one is slow-crafted with care to nourish your hair and leave it healthy.",
+  },
+  {
     q: 'How do I store my products?',
     a: 'Store all products in a cool, dry place away from direct sunlight and heat. Most of our products are best kept below 30°C. Avoid storing in humid environments like bathrooms where possible — a bedroom dresser or vanity is ideal. Always close lids tightly after use.',
   },

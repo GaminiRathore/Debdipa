@@ -161,6 +161,50 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
 
+        {/* Long-form description sections */}
+        {product.sections && product.sections.length > 0 && (
+          <section className="mt-16 max-w-3xl">
+            <div className="space-y-10">
+              {product.sections.map((s, si) => (
+                <div key={si}>
+                  {s.heading && (
+                    <h2 className="text-xl md:text-2xl font-bold text-[#3d1a6e] mb-4" style={{ fontFamily: 'Georgia, serif' }}>
+                      {s.heading}
+                    </h2>
+                  )}
+                  {s.body &&
+                    s.body.split('\n').filter(Boolean).map((para, pi) => (
+                      <p key={pi} className="text-gray-600 leading-relaxed mb-3">{para}</p>
+                    ))}
+                  {s.items && s.items.length > 0 && (
+                    <ul className="mt-2 space-y-2.5">
+                      {s.items.map((item, ii) => {
+                        const idx = item.indexOf(':');
+                        const hasName = idx > 0 && idx <= 45;
+                        return (
+                          <li key={ii} className="flex gap-3 text-gray-600 leading-relaxed">
+                            <span className="text-[#c9902a] mt-1 flex-shrink-0">✓</span>
+                            <span>
+                              {hasName ? (
+                                <>
+                                  <strong className="text-gray-900 font-semibold">{item.slice(0, idx)}</strong>
+                                  {item.slice(idx)}
+                                </>
+                              ) : (
+                                item
+                              )}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Related products */}
         {related.length > 0 && (
           <section className="mt-20">

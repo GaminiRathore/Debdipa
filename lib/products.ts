@@ -1,3 +1,12 @@
+// A titled block of long-form product copy. `body` holds paragraph text
+// (split on newlines when rendered); `items` holds a bullet list. An item
+// written as "Name: description" renders with the name emphasised.
+export interface ProductSection {
+  heading: string;
+  body?: string;
+  items?: string[];
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -14,6 +23,8 @@ export interface Product {
   badge?: 'BESTSELLER' | 'NEW' | 'SALE';
   benefits: string[];
   ingredients: string[];
+  // Optional long-form sections shown below the product overview.
+  sections?: ProductSection[];
 }
 
 export const products: Product[] = [
@@ -21,17 +32,46 @@ export const products: Product[] = [
     id: '1',
     name: 'Flaxseed Hair Gel',
     slug: 'flaxseed-hair-gel',
-    description: 'For fuller & thicker hair, good for alopecia — gentle enough for all skin types.',
-    longDescription: 'Our Flaxseed Hair Gel is a rich, natural styling gel crafted to promote fuller, thicker hair while supporting scalp health — especially beneficial for alopecia-prone scalps. Lightweight and non-sticky, it defines and holds hair naturally while nourishing every strand from root to tip.',
+    description: 'Multi-purpose flaxseed gel that deeply hydrates and nourishes both hair and skin — one gel, two rituals.',
+    longDescription: 'Flaxseed Gel is a lightweight, naturally nourishing gel prepared from a fresh flaxseed decoction blended with demineralized water and enriched with a therapeutic blend of Geranium, Rosemary, and Spearmint Essential Oils.\n\nDesigned for both hair and skin, this versatile gel delivers deep hydration while helping improve the overall appearance of healthy hair and skin.',
     price: 1000,
     quantity: '200ml',
-    images: ['/product1.jpg'],
+    images: ['/flaxseed-gel.webp'],
     category: 'hair',
     stock: 40,
     featured: true,
     badge: 'BESTSELLER',
-    benefits: ['Fuller & thicker hair', 'Good for alopecia', 'Suitable for all skin types', 'Natural styling hold'],
-    ingredients: ['Flaxseed Extract', 'Natural Gel Base'],
+    benefits: [
+      'Helps improve the appearance of thicker, fuller-looking hair',
+      'Supports healthy hair growth',
+      'Ideal for thinning, brittle, dry, and damaged hair',
+      'Provides lightweight hydration without weighing the hair down',
+      'Adds softness, smoothness, and natural shine',
+      'Helps reduce frizz and improve manageability',
+    ],
+    ingredients: ['Flaxseed Extract', 'Demineralized Water', 'Geranium Essential Oil', 'Rosemary Essential Oil', 'Spearmint Essential Oil'],
+    sections: [
+      {
+        heading: 'Key Benefits for Skin',
+        body: 'Mix the gel with fresh Aloe Vera Gel and apply to clean skin for an added boost of hydration and nourishment.',
+        items: [
+          'Provides long-lasting moisture',
+          'Helps improve skin softness and suppleness',
+          'Helps reduce the appearance of fine lines and dry skin',
+          'Leaves the skin looking smoother, plumper, and more radiant',
+          'Supports a healthy skin barrier',
+          'Delivers hydration similar to the skin-plumping effect of hyaluronic acid',
+        ],
+      },
+      {
+        heading: 'Suitable For',
+        items: ['Dry, brittle, and damaged hair', 'Hair lacking volume and shine', 'Dry and dehydrated skin', 'All skin and hair types'],
+      },
+      {
+        heading: 'Why Choose Flaxseed Gel?',
+        body: 'Made with naturally derived flaxseed extract and pure essential oils, Flaxseed Gel is a simple yet effective addition to your daily beauty routine. It deeply hydrates, nourishes, and helps restore the healthy appearance of both hair and skin, leaving them soft, smooth, refreshed, and naturally radiant.\n\nOne Gel. Two Rituals. Naturally Healthy Hair & Glowing Skin.',
+      },
+    ],
   },
   {
     id: '2',
@@ -114,8 +154,8 @@ export const products: Product[] = [
     id: '7',
     name: 'Scalp Treatment Gel',
     slug: 'scalp-treatment-gel',
-    description: 'For fuller & thicker hair, good for alopecia — enriched with flaxseed, mint & rosemary.',
-    longDescription: 'Our Scalp Treatment Gel is formulated for fuller, thicker hair and is especially good for alopecia-prone scalps. Enriched with flaxseed, mint and rosemary, it nourishes the scalp deeply while promoting healthier hair growth.',
+    description: 'Potent herbal scalp gel with 30 Ayurvedic botanicals to control dandruff, reduce hair fall & support growth.',
+    longDescription: 'Herbal Scalp Gel is a potent herbal scalp treatment formulated with 30 Ayurvedic botanical extracts, including Neem, Brahmi, Amla, Shikakai, Jatamansi, Nagarmotha, Gotu Kola, Vetiver, Anantamool, Ashwagandha, Aloe Vera, Shatavari, Bala, and many more. It is further enriched with a therapeutic blend of Cajeput, Peppermint (Mint), Citronella, and Rosemary essential oils.',
     price: 1000,
     quantity: '200 ml',
     images: ['/product7.JPG'],
@@ -124,14 +164,32 @@ export const products: Product[] = [
     featured: true,
     badge: 'BESTSELLER',
     benefits: ['Fuller & thicker hair', 'Good for alopecia', 'Nourishes scalp', 'Promotes healthy growth'],
-    ingredients: ['Flaxseed', 'Mint', 'Rosemary'],
+    ingredients: ['Neem', 'Brahmi', 'Amla', 'Shikakai', 'Jatamansi', 'Nagarmotha', 'Gotu Kola', 'Vetiver', 'Anantamool', 'Ashwagandha', 'Aloe Vera', 'Shatavari', 'Bala', 'Cajeput Oil', 'Peppermint (Mint) Oil', 'Citronella Oil', 'Rosemary Oil'],
+    sections: [
+      {
+        heading: 'This advanced herbal formula helps to',
+        items: [
+          'Control dandruff and itchy scalp',
+          'Support healthy hair growth',
+          'Help reduce hair fall',
+          'Nourish the scalp in cases of different types of alopecia, including traction alopecia',
+          'Promote thicker, fuller-looking hair',
+          'Improve hair softness, shine, and overall manageability',
+          'Support a healthy scalp environment for stronger hair',
+        ],
+      },
+      {
+        heading: 'With Regular Use',
+        body: 'With regular use, Herbal Scalp Gel leaves the scalp feeling refreshed while helping the hair appear healthier, stronger, softer, and naturally vibrant.',
+      },
+    ],
   },
   {
     id: '8',
     name: 'Flaxseed Shampoo',
     slug: 'flaxseed-shampoo',
-    description: 'Nourishing flaxseed formula shampoo that gently cleanses while strengthening hair.',
-    longDescription: 'Our Flaxseed Shampoo features a nourishing formula that gently cleanses hair and scalp while strengthening every strand. Infused with flaxseed and rosemary, it leaves hair soft, manageable and full of natural shine.',
+    description: 'Gentle, sulfate-conscious flaxseed & hibiscus shampoo — ideal for chemically & colour-treated hair.',
+    longDescription: "Nourishing Hair Cleanser for Healthy, Strong & Smooth Hair.\n\nExperience the goodness of nature with Debdipa's Healing Mantra Flaxseed Shampoo, a gentle, sulfate-conscious shampoo formulated with Flaxseed Extract, Hibiscus Extract, Coconut-Derived Surfactants, and Clean Preservatives. It effectively cleanses the scalp while maintaining the hair's natural moisture, leaving it soft, smooth, and healthy-looking.",
     price: 1500,
     quantity: '200ml',
     images: ['/product8.JPG'],
@@ -140,7 +198,66 @@ export const products: Product[] = [
     featured: true,
     badge: 'BESTSELLER',
     benefits: ['Nourishing formula', 'Gentle cleansing', 'Strengthens hair', 'Adds natural shine'],
-    ingredients: ['Flaxseed', 'Rosemary'],
+    ingredients: ['Flaxseed Extract', 'Hibiscus Extract', 'Coconut-Derived Surfactants', 'Clean Preservatives'],
+    sections: [
+      {
+        heading: 'Key Ingredients',
+        items: [
+          'Flaxseed Extract: Rich in omega fatty acids and antioxidants that help nourish hair, improve shine, and reduce frizz.',
+          'Hibiscus Extract: Traditionally used to strengthen hair, support scalp health, and improve softness and manageability.',
+          'Coconut-Derived Surfactants: Mild, plant-based cleansing agents that remove dirt and excess oil without stripping the hair of essential moisture.',
+          'Clean Preservatives: Safe, modern preservatives that help maintain product quality and freshness.',
+        ],
+      },
+      {
+        heading: 'Benefits',
+        items: [
+          'Gently cleanses without drying the hair.',
+          'Nourishes and hydrates dry, damaged hair.',
+          'Helps reduce frizz and improves smoothness.',
+          'Enhances softness, shine, and manageability.',
+          'Supports a healthy scalp.',
+          'Suitable for regular use.',
+          'Free from harsh cleansing agents that can leave hair feeling stripped.',
+        ],
+      },
+      {
+        heading: 'Recommended For',
+        body: 'This shampoo is ideal for:',
+        items: ['Chemically Treated Hair', 'Hair Botox', 'Keratin-Treated Hair', 'Hair Straightening', 'Hair Smoothing', 'Nanoplastia', 'Ecoplastia', 'Colour-Treated Hair'],
+      },
+      {
+        heading: 'Gentle on Professionally Treated Hair',
+        body: 'Its gentle cleansing system helps maintain the smooth, soft feel of professionally treated hair while keeping the scalp fresh and comfortable.',
+      },
+      {
+        heading: "Why Choose Debdipa's Healing Mantra Flaxseed Shampoo?",
+        items: [
+          'Enriched with Flaxseed & Hibiscus Extracts',
+          'Coconut-Derived Mild Surfactants',
+          'Clean Preservatives',
+          'Suitable for Daily or Frequent Use',
+          'Ideal for Chemically Treated & Colour-Treated Hair',
+          'Crafted with Premium Quality Ingredients',
+        ],
+      },
+      {
+        heading: 'Usage & Care',
+        items: [
+          'Keep the bottle tightly closed after every use.',
+          'Contains a therapeutic blend of pure essential oils. Do not leave the cap open, as essential oils naturally evaporate and lose potency.',
+          'Do not dilute with water.',
+          'A mild tingling sensation on the scalp is normal.',
+          'Not recommended during pregnancy or breastfeeding.',
+          'Suitable for ages 16 years and above.',
+          'For external use only. Avoid contact with eyes.',
+        ],
+      },
+      {
+        heading: 'Nourish, Cleanse, Protect — Naturally',
+        body: 'Healthy Hair Begins with Gentle Care. Nourish, Cleanse, and Protect—Naturally.',
+      },
+    ],
   },
   {
     id: '9',
@@ -162,23 +279,50 @@ export const products: Product[] = [
     name: 'Kumkumadi Tailam Face Elixir',
     slug: 'kumkumadi-tailam-face-elixir',
     description: 'Ancient Ayurvedic elixir with saffron & 100% natural botanicals for glowing, radiant skin.',
-    longDescription: 'Kumkumadi Tailam is a traditional Ayurvedic skin elixir crafted with potent herbs and pure oils to nourish, brighten and rejuvenate your skin naturally. Formulated with saffron, manjistha, sandalwood and neem, apply 2-3 drops on cleansed face and neck nightly for a naturally radiant glow.',
+    longDescription: 'Our Kumkumadi Tailam Blend is a luxurious Ayurvedic facial oil crafted to suit all skin types, including dry, oily, combination, sensitive, and mature skin. Each ingredient plays a specific role in supporting healthy-looking skin and a natural glow.',
     price: 1200,
     quantity: '10ml',
-    images: ['/product10.webp', '/product10-2.webp'],
+    images: ['/kumkumadi-tailam.webp', '/product10-2.webp'],
     category: 'skin',
     stock: 25,
     featured: true,
     badge: 'BESTSELLER',
     benefits: ['Glow & radiance', 'Nourishes & rejuvenates', 'Evens skin tone', 'Improves skin texture'],
     ingredients: ['Saffron (Kumkum)', 'Laksha', 'Manjistha', 'Yashtimadhu', 'Haridra', 'Padmaka', 'Chandana', 'Neem', 'Sesame Oil', 'Almond Oil'],
+    sections: [
+      {
+        heading: 'Key Ingredients',
+        items: [
+          'Saffron: Helps brighten the complexion and promote a radiant, even-toned appearance',
+          'Sandalwood: Soothes the skin and helps calm the look of redness and irritation',
+          'Manjistha: Supports clearer-looking skin and helps improve overall skin appearance',
+          'Licorice: Helps reduce the appearance of dark spots and uneven skin tone',
+          'Lotus: Provides gentle hydration and helps keep the skin soft and smooth',
+          'Other skin-loving botanicals: Nourish, balance, and support the skin’s natural glow',
+        ],
+      },
+      {
+        heading: 'This gentle blend helps your skin look',
+        items: [
+          'Brighter and more radiant',
+          'Soft, smooth, and well-nourished',
+          'Even-toned and refreshed',
+          'Hydrated without feeling heavy',
+          'Calm and balanced across all skin types',
+        ],
+      },
+      {
+        heading: 'With Regular Use',
+        body: 'With regular use, Kumkumadi Tailam Blend helps improve the overall appearance of the skin, making it look naturally luminous, healthy, and revitalized. It is ideal for daily skincare routines and can be used to support a glowing complexion with a traditional Ayurvedic touch.',
+      },
+    ],
   },
   {
     id: '11',
     name: 'Herbal Scalp Treatment Spray',
     slug: 'herbal-scalp-treatment-spray',
-    description: 'Natural, Ayurvedic & effective scalp spray with mint, ginger, hibiscus & aloe vera.',
-    longDescription: 'Our Herbal Scalp Treatment Spray is a natural, Ayurvedic and effective solution for scalp health. Infused with mint, ginger, hibiscus and aloe vera, this lightweight spray refreshes the scalp, balances oil production, and supports healthier hair growth.',
+    description: "Nature's science for a healthy scalp & stronger hair — a botanical therapy to reduce hair fall and detoxify the scalp.",
+    longDescription: "Nature's Science for a Healthy Scalp & Stronger Hair.\n\nRestore your scalp with our premium Herbal Scalp Treatment Therapy, a carefully crafted botanical blend designed to nourish the scalp, strengthen hair roots, reduce hair fall, and promote healthy hair growth. This advanced herbal therapy combines powerful Ayurvedic herbs, botanical extracts, and therapeutic essential oils to detoxify the scalp while improving overall scalp health.\n\nOur treatment is ideal for individuals experiencing hair fall, dandruff, itchy scalp, excess oil, scalp inflammation, thinning hair, or weak hair roots.",
     price: 1000,
     quantity: '100ml',
     images: ['/product11.webp'],
@@ -186,8 +330,74 @@ export const products: Product[] = [
     stock: 35,
     featured: true,
     badge: 'NEW',
-    benefits: ['Natural & Ayurvedic', 'Refreshes scalp', 'Balances oil production', 'Supports hair growth'],
-    ingredients: ['Mint', 'Ginger', 'Hibiscus', 'Aloe Vera'],
+    benefits: ['Helps reduce hair fall', 'Supports healthy hair growth', 'Strengthens weak hair roots', 'Controls dandruff and scalp flaking', 'Balances oily scalp', 'Suitable for both men and women'],
+    ingredients: ['Curry Leaf', 'Ginger', 'Peppermint', 'Neem', 'Moringa Leaf', 'Jatamansi', 'Nagarmotha', 'Gotu Kola', 'Bhringraj', 'Licorice', 'Hibiscus', 'Ashwagandha', 'Aloe Vera', 'Rosemary', 'Bay Leaf Oil', 'Curry Leaf Oil', 'Lemongrass Oil'],
+    sections: [
+      {
+        heading: 'Key Botanical Ingredients & Their Benefits',
+        items: [
+          'Curry Leaf Extract: Rich in antioxidants, amino acids, and essential nutrients that help strengthen hair follicles, reduce hair fall, delay premature greying, and support healthy hair growth.',
+          'Ginger Extract: Stimulates blood circulation to the scalp, revitalizes weak follicles, reduces scalp irritation, and promotes stronger, healthier hair.',
+          'Peppermint Extract: Provides a refreshing cooling sensation, improves scalp circulation, helps reduce itching, and supports healthy hair growth.',
+          'Neem Extract: A powerful natural antibacterial and antifungal ingredient that helps control dandruff, scalp acne, itching, and microbial infections while maintaining scalp hygiene.',
+          'Moringa Leaf Extract: Packed with vitamins A, C, E, minerals, and antioxidants that nourish the scalp, strengthen roots, and protect hair from environmental damage.',
+          'Jatamansi Extract: A prized Ayurvedic herb known for calming the scalp, reducing stress-related hair fall, nourishing follicles, and encouraging healthy hair growth.',
+          'Nagarmotha Extract: Balances excess scalp oil, purifies the scalp, improves scalp health, and helps maintain a clean, refreshed environment for hair growth.',
+          'Gotu Kola Extract: Enhances microcirculation, supports collagen production, improves scalp repair, and strengthens weak hair follicles.',
+          'Bhringraj Extract: Widely recognized as the "King of Hair Herbs," Bhringraj helps reduce hair fall, encourages thicker hair growth, strengthens roots, and improves overall hair vitality.',
+          'Licorice Extract: Soothes sensitive scalps, reduces inflammation, relieves dryness, and supports healthier hair follicles.',
+          'Hibiscus Extract: Naturally rich in amino acids and antioxidants that nourish the scalp, improve hair texture, strengthen roots, and add natural shine.',
+          'Ashwagandha Extract: Helps combat stress-induced hair fall, nourishes the scalp, strengthens follicles, and supports healthy hair density.',
+          'Aloe Vera Extract: Hydrates and soothes the scalp, relieves irritation, maintains moisture balance, and supports a healthy scalp barrier.',
+          'Rosemary Extract: Helps improve scalp circulation, stimulates healthy hair growth, strengthens hair follicles, and supports thicker-looking hair.',
+          'Bay Leaf Essential Oil: Purifies the scalp, supports healthy circulation, strengthens hair roots, and helps maintain a clean scalp environment.',
+          'Curry Leaf Essential Oil: Deeply nourishes hair roots, promotes stronger hair, and supports healthy scalp function.',
+          'Lemongrass Essential Oil: Helps reduce dandruff, balances excess oil, refreshes the scalp, and provides natural antimicrobial protection.',
+        ],
+      },
+      {
+        heading: 'Benefits of Herbal Scalp Treatment Therapy',
+        items: [
+          'Helps reduce hair fall',
+          'Supports healthy hair growth',
+          'Strengthens weak hair roots',
+          'Nourishes and revitalizes the scalp',
+          'Controls dandruff and scalp flaking',
+          'Helps relieve itching and irritation',
+          'Balances oily scalp',
+          'Improves blood circulation',
+          'Detoxifies the scalp naturally',
+          'Provides deep hydration and nourishment',
+          'Enhances overall scalp health',
+          'Promotes thicker, healthier-looking hair',
+          'Suitable for both men and women',
+        ],
+      },
+      {
+        heading: 'Our Quality Promise',
+        body: "At Debdipa's Healing Mantra, we believe in combining the wisdom of Ayurveda with modern cosmetic science.",
+        items: [
+          '100% Natural Botanical Ingredients',
+          'Premium Herbal Extracts & Essential Oils',
+          'GMP Certified Raw Materials',
+          'AYUSH Standard Ingredients',
+          'Formula Botanica Standard Formulation Approach',
+          'Carefully Selected Lab-Tested Herbal Extracts, Hydrosols & Essential Oils',
+          'Clean Preservative System for Product Safety & Stability',
+          'Free from Harsh Chemicals',
+          'Suitable for Professional Salon & Home Care',
+        ],
+      },
+      {
+        heading: 'Who Can Use This Therapy?',
+        body: 'This treatment is recommended for:',
+        items: ['Hair fall', 'Thinning hair', 'Weak hair roots', 'Dandruff', 'Oily scalp', 'Dry scalp', 'Itchy scalp', 'Sensitive scalp', 'Premature greying support', 'Postpartum hair care', 'Stress-related hair fall'],
+      },
+      {
+        heading: 'Experience the Power of Pure Botanicals',
+        body: 'Our Herbal Scalp Treatment Therapy is thoughtfully formulated to restore scalp balance, strengthen hair from the roots, and create the ideal environment for naturally healthy, beautiful hair. Every application delivers a luxurious botanical experience inspired by Ayurveda and backed by premium-quality natural ingredients.',
+      },
+    ],
   },
   {
     id: '12',
@@ -208,16 +418,58 @@ export const products: Product[] = [
     id: '13',
     name: 'Gulabjal Rose Water',
     slug: 'gulabjal-rose-water',
-    description: 'Pure, natural & refreshing rose water crafted from pure rose extracts and herbal hydrosols.',
-    longDescription: 'Experience the purity of nature with our Premium Gulabjal, crafted from pure rose extracts and natural herbal hydrosols through a gentle distillation process. This natural toner balances skin pH, tightens pores, soothes irritation, and deeply hydrates for a natural glow.',
+    description: '100% natural steam-distilled rose water — a gentle, alcohol-free facial mist for everyday hydration. FSSAI Licensed.',
+    longDescription: 'Experience the purity of nature with our 100% Natural Steam Distilled Rose Water, carefully crafted from premium rose petals to preserve their natural goodness. This gentle, alcohol-free facial mist refreshes, hydrates, and revitalizes the skin, making it suitable for everyday use.\n\nFSSAI Licensed.',
     price: 350,
     quantity: '100 ml',
-    images: ['/product13.webp', '/product13-2.webp'],
+    images: ['/rosewater.webp', '/product13-2.webp'],
     category: 'skin',
     stock: 65,
     featured: false,
     benefits: ['Natural toner', 'Soothes & calms skin', 'Glow & hydration', 'Aromatherapy benefits'],
     ingredients: ['Pure Rose Extract', 'Natural Herbal Hydrosols'],
+    sections: [
+      {
+        heading: 'Benefits for All Skin Types',
+        items: [
+          'Hydrates & Refreshes: Instantly replenishes moisture, leaving the skin soft, fresh, and naturally radiant.',
+          "Balances Skin pH: Helps maintain the skin's natural pH balance, supporting a healthy skin barrier.",
+          'Soothes Sensitive Skin: Calms redness, irritation, and discomfort, making it ideal for sensitive and delicate skin.',
+          'Controls Excess Oil: Acts as a natural toner that helps minimize excess sebum without over-drying the skin.',
+          'Tightens & Refines Pores: Leaves the skin feeling smoother while reducing the appearance of enlarged pores.',
+          'Natural Glow Enhancer: Revives dull and tired skin, promoting a fresh, healthy, and luminous complexion.',
+          'Supports Acne-Prone Skin: Its soothing and cleansing properties help keep skin feeling clean and refreshed, making it suitable for blemish-prone skin.',
+          'Anti-Ageing Care: Rich in natural antioxidants that help protect the skin from environmental stress and support a youthful-looking appearance.',
+        ],
+      },
+      {
+        heading: 'Multi-Purpose Beauty Essential',
+        items: [
+          'Use as a facial toner.',
+          'Refreshing face mist throughout the day.',
+          'Before or after makeup for a dewy finish.',
+          'Mix with face packs and clays.',
+          'Soothe skin after sun exposure.',
+        ],
+      },
+      {
+        heading: "Why Choose Debdipa's Healing Mantra Rose Water?",
+        items: [
+          '100% Natural',
+          'Steam Distilled',
+          'Made from Premium Rose Petals',
+          'Suitable for All Skin Types',
+          'Free from Artificial Fragrance',
+          'Gentle for Daily Use',
+          'FSSAI Licensed',
+          'Crafted with Care & Quality',
+        ],
+      },
+      {
+        heading: 'Everyday Rose Ritual',
+        body: 'Healthy, hydrated, and naturally glowing skin — every single day with the purity of steam-distilled roses.',
+      },
+    ],
   },
   {
     id: '14',
@@ -238,8 +490,8 @@ export const products: Product[] = [
     id: '15',
     name: 'Hair Regrowth Shampoo',
     slug: 'hair-regrowth-shampoo',
-    description: 'AYUSH-certified sulphate & paraben-free shampoo with amla, hibiscus, mint & rosemary.',
-    longDescription: 'Our AYUSH-certified Hair Regrowth Shampoo is sulphate-free and paraben-free, formulated with amla, hibiscus, mint, aloe vera and rosemary. This nourishing blend cleanses gently while supporting healthier, thicker hair regrowth from root to tip.',
+    description: 'Premium Ayurvedic shampoo with 30+ herbs — sulphate, paraben & silicone-free, for stronger, healthier-looking hair.',
+    longDescription: "Nourish • Strengthen • Revive.\n\nDebdipa's Healing Mantra Hair Regrowth Shampoo is a premium Ayurvedic herbal shampoo formulated with 30+ carefully selected herbs, botanical extracts, and essential oils to support healthy, stronger-looking hair. The gentle cleansing formula helps maintain a healthy scalp environment while nourishing the hair from root to tip.\n\nPowered by ingredients such as Jatamansi, Nagarmotha, Amla, Brahmi, Gotu Kola, Neem, Hibiscus, Rosemary, Lemongrass, Onion Seed Extract, Sesame, Coriander, Cinnamon, Bay Leaf, and other traditional Ayurvedic botanicals, this shampoo is designed for regular use on all hair types.",
     price: 1000,
     quantity: '200ml',
     images: ['/product15.webp', '/product15-2.webp'],
@@ -247,8 +499,100 @@ export const products: Product[] = [
     stock: 40,
     featured: true,
     badge: 'BESTSELLER',
-    benefits: ['AYUSH certified', 'Sulphate & paraben free', 'Supports hair regrowth', 'Gentle cleansing'],
-    ingredients: ['Amla', 'Hibiscus', 'Mint', 'Aloe Vera', 'Rosemary'],
+    benefits: [
+      'Helps reduce hair fall due to breakage',
+      'Promotes healthy-looking hair growth',
+      'Gently cleanses without stripping natural moisture',
+      'Nourishes and refreshes the scalp',
+      'Improves hair strength, softness, and natural shine',
+      'Suitable for chemically treated & coloured hair',
+    ],
+    ingredients: ['Jatamansi', 'Nagarmotha', 'Amla', 'Brahmi', 'Neem', 'Gotu Kola', 'Hibiscus', 'Rosemary', 'Lemongrass', 'Onion Seed Extract', 'Cinnamon', 'Bay Leaf', 'Sesame', 'Coriander', 'Licorice (Yashtimadhu)'],
+    sections: [
+      {
+        heading: 'Key Benefits',
+        items: [
+          'Helps reduce hair fall due to breakage.',
+          'Promotes healthy-looking hair growth.',
+          'Gently cleanses without stripping natural moisture.',
+          'Nourishes and refreshes the scalp.',
+          'Improves hair strength, softness, and natural shine.',
+          'Supports healthier, fuller-looking hair with regular use.',
+          'Suitable for chemically treated, coloured, keratin-treated, botox-treated, nanoplastia, ecoplastia, straightened and smoothed hair.',
+        ],
+      },
+      {
+        heading: "Why You'll Love It",
+        items: [
+          'Enriched with 30+ Ayurvedic herbs & botanical extracts',
+          'Coconut-derived mild surfactants',
+          'Sulphate-free',
+          'Paraben-free',
+          'Silicone-free',
+          'Clean preservatives',
+          'Contains premium essential oils',
+          'GMP-grade ingredients',
+          'AYUSH-compliant ingredients',
+          'Formula Botanica-inspired formulation approach',
+          'Suitable for men and women',
+        ],
+      },
+      {
+        heading: 'Hero Ingredients',
+        body: 'Jatamansi · Nagarmotha · Amla · Brahmi · Neem · Gotu Kola · Hibiscus · Rosemary · Lemongrass · Onion Seed Extract · Cinnamon · Bay Leaf · Sesame · Coriander · Licorice (Yashtimadhu) · and 30+ Ayurvedic herbs and botanical extracts.',
+      },
+      {
+        heading: 'How to Use',
+        items: [
+          'Wet your hair and scalp thoroughly.',
+          'Take a small amount of shampoo and massage gently into the scalp for 2–3 minutes.',
+          'Work the lather through the hair lengths.',
+          'Rinse thoroughly with water.',
+          'Repeat if required.',
+          "For best results, follow with Debdipa's Healing Mantra Hair Regrowth Conditioner or Hair Serum.",
+        ],
+      },
+      {
+        heading: 'Storage Instructions',
+        items: [
+          'Keep the bottle tightly closed after every use.',
+          'Store in a cool, dry place away from direct sunlight.',
+          'Do not dilute the shampoo with water.',
+          'Essential oils naturally evaporate if the cap is left open, reducing their potency.',
+        ],
+      },
+      {
+        heading: 'Precautions',
+        items: [
+          'For external use only.',
+          'Avoid contact with eyes. If contact occurs, rinse thoroughly with water.',
+          'A mild tingling sensation on the scalp may be experienced due to the essential oils; this is generally normal.',
+          'Perform a patch test before first use.',
+          'Discontinue use if irritation persists.',
+        ],
+      },
+      {
+        heading: 'Contraindications',
+        items: [
+          'Recommended Age: Suitable for individuals 16 years and above.',
+          'Not recommended during pregnancy or breastfeeding unless advised by a qualified healthcare professional.',
+          'Not intended for children below 16 years of age.',
+          'Do not use on broken, infected, or severely inflamed scalp skin.',
+          'If you have a known allergy to herbs or essential oils, consult your healthcare professional before use.',
+        ],
+      },
+      {
+        heading: 'Best For',
+        items: [
+          'Hair fall due to breakage',
+          'Weak and fragile hair',
+          'Dull and lifeless hair',
+          'Dry or oily scalp',
+          'Daily or regular hair cleansing',
+          'Men and women seeking naturally healthier-looking hair',
+        ],
+      },
+    ],
   },
   {
     id: '16',
@@ -311,6 +655,86 @@ export const products: Product[] = [
     badge: 'NEW',
     benefits: ['Complete ritual experience', 'Premium gift packaging', 'Spa-like experience at home', 'Perfect for gifting'],
     ingredients: ['Gulabjal Rose Water', 'French Green Clay Soap', 'Divine Bath Salt'],
+  },
+  {
+    id: '20',
+    name: 'Jatamanshi Oil',
+    slug: 'jatamanshi-oil',
+    description: '100% natural Ayurvedic hair oil crafted with Jatamanshi to soothe the scalp and revitalize dull, dry, stressed hair.',
+    longDescription: "Experience the timeless wisdom of Ayurveda with Debdipa's Healing Mantra Jatamanshi Oil. Carefully crafted using premium-quality Jatamanshi (Nardostachys jatamansi), this nourishing herbal oil is designed to support healthy hair, soothe the scalp, and promote overall scalp wellness. Rich in natural botanical compounds, it helps revitalize dull, dry, and stressed hair while leaving it soft, smooth, and manageable.\n\nKnown in Ayurveda as a rejuvenating herb, Jatamanshi is traditionally used to calm the mind, nourish the scalp, and strengthen hair from the roots. Regular use helps maintain healthy-looking hair with a natural shine.",
+    price: 800,
+    quantity: '100ml',
+    images: ['/jatamanshi-oil.webp'],
+    category: 'hair',
+    stock: 30,
+    featured: false,
+    badge: 'NEW',
+    benefits: [
+      'Nourishes the scalp and hair roots',
+      'Helps strengthen weak and brittle hair',
+      'Moisturizes dry, rough, and damaged hair',
+      'Promotes soft, smooth, and naturally shiny hair',
+      'Supports a healthy scalp environment',
+      'Suitable for all hair types',
+    ],
+    ingredients: ['Jatamanshi Extract', 'Natural Carrier Oils', 'Vitamin E', 'Ayurvedic Botanical Blend'],
+    sections: [
+      {
+        heading: 'How to Use',
+        body: 'Take a small amount of oil and gently massage it into the scalp using circular motions for 5–10 minutes. Apply through the lengths of the hair if desired. Leave it on for at least 1–2 hours or overnight before washing with a mild shampoo. Use 2–3 times a week for best results.',
+      },
+      {
+        heading: 'Ingredients',
+        body: 'Jatamanshi Extract, Natural Carrier Oils, Vitamin E, and a blend of carefully selected Ayurvedic botanicals.',
+      },
+    ],
+  },
+  {
+    id: '21',
+    name: 'Nagarmotha Hair Oil',
+    slug: 'nagarmotha-hair-oil',
+    description: '100% natural Ayurvedic hair oil enriched with Nagarmotha to support scalp hygiene, nourish roots & reduce hair fall.',
+    longDescription: "Experience the power of Ayurveda with Debdipa's Healing Mantra Nagarmotha Hair Oil, a nourishing herbal blend formulated to support a healthy scalp and stronger-looking hair. Enriched with the goodness of Nagarmotha (Cyperus rotundus), this lightweight oil helps maintain scalp hygiene, nourishes the hair roots, and promotes healthy-looking hair.",
+    price: 800,
+    quantity: '100 ml',
+    images: ['/nagarmotha-oil.webp'],
+    category: 'hair',
+    stock: 30,
+    featured: false,
+    badge: 'NEW',
+    benefits: [
+      'Helps reduce hair fall caused by weak, dry hair',
+      'Nourishes the scalp and hair roots',
+      'Supports a healthy scalp environment',
+      'Helps remove excess oil and impurities',
+      'Leaves hair soft, smooth, and naturally shiny',
+      'Suitable for regular hair care',
+    ],
+    ingredients: ['Nagarmotha (Cyperus rotundus)', 'Natural Carrier Oils'],
+    sections: [
+      {
+        heading: 'Key Ingredient',
+        body: 'Nagarmotha (Cyperus rotundus) – A prized Ayurvedic herb traditionally used to promote scalp health, balance excess oil, and nourish the hair from root to tip.',
+      },
+      {
+        heading: 'How to Use',
+        items: [
+          'Apply a sufficient amount of oil to your scalp and hair.',
+          'Massage gently with your fingertips for 5–10 minutes.',
+          'Leave it on for at least 1–2 hours or overnight for best results.',
+          'Wash with a mild herbal or sulfate-free shampoo.',
+          'Use 2–3 times a week.',
+        ],
+      },
+      {
+        heading: 'Suitable For',
+        items: ['Men and women', 'All hair types', 'Oily, dry, and normal scalp'],
+      },
+      {
+        heading: 'Free From',
+        items: ['Mineral Oil', 'Parabens', 'Silicones', 'Artificial Colours'],
+      },
+    ],
   },
 ];
 
